@@ -1,0 +1,261 @@
+{
+  "info": {
+    "name": "VMAQ Finance API",
+    "description": "Postman collection for the Spring Boot finance backend. Import this file in Postman, then select the environment variable baseUrl (default http://localhost:8302).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8302" },
+    { "key": "customerId", "value": "1" },
+    { "key": "employeeId", "value": "1" },
+    { "key": "loanId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Company",
+      "item": [
+        {
+          "name": "Get company",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/company", "host": ["{{baseUrl}}"], "path": ["api", "company"] }
+          }
+        },
+        {
+          "name": "Update company",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"VMAQ Finance\",\n  \"depositeAmt\": 420333.37,\n  \"profitAmt\": 749.97\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/company", "host": ["{{baseUrl}}"], "path": ["api", "company"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get all customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/customers", "host": ["{{baseUrl}}"], "path": ["api", "customers"] }
+          }
+        },
+        {
+          "name": "Get customer by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/customers/{{customerId}}", "host": ["{{baseUrl}}"], "path": ["api", "customers", "{{customerId}}"] }
+          }
+        },
+        {
+          "name": "Create customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 9001,\n  \"customerName\": \"Postman Test Customer\",\n  \"address\": \"Test Address\",\n  \"email\": \"postman.test@example.com\",\n  \"phoneNo\": \"9999999999\",\n  \"loanCount\": 0\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/customers", "host": ["{{baseUrl}}"], "path": ["api", "customers"] }
+          }
+        },
+        {
+          "name": "Update customer",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Postman Updated Customer\",\n  \"address\": \"Updated Address\",\n  \"email\": \"postman.updated@example.com\",\n  \"phoneNo\": \"9999999998\",\n  \"loanCount\": 0\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/customers/{{customerId}}", "host": ["{{baseUrl}}"], "path": ["api", "customers", "{{customerId}}"] }
+          }
+        },
+        {
+          "name": "Delete customer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/customers/{{customerId}}", "host": ["{{baseUrl}}"], "path": ["api", "customers", "{{customerId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Get all employees",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/employees", "host": ["{{baseUrl}}"], "path": ["api", "employees"] }
+          }
+        },
+        {
+          "name": "Login (email) – used by Angular",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"mohan@example.com\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/employees/login", "host": ["{{baseUrl}}"], "path": ["api", "employees", "login"] }
+          }
+        },
+        {
+          "name": "Get employee by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/employees/{{employeeId}}", "host": ["{{baseUrl}}"], "path": ["api", "employees", "{{employeeId}}"] }
+          }
+        },
+        {
+          "name": "Create employee",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Employee\",\n  \"address\": \"Test Address\",\n  \"email\": \"postman.employee@example.com\",\n  \"phoneNo\": \"8888888888\",\n  \"companyId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/employees", "host": ["{{baseUrl}}"], "path": ["api", "employees"] }
+          }
+        },
+        {
+          "name": "Update employee",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Employee Updated\",\n  \"address\": \"Updated Address\",\n  \"email\": \"postman.employee@example.com\",\n  \"phoneNo\": \"8888888888\",\n  \"companyId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/employees/{{employeeId}}", "host": ["{{baseUrl}}"], "path": ["api", "employees", "{{employeeId}}"] }
+          }
+        },
+        {
+          "name": "Delete employee",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/employees/{{employeeId}}", "host": ["{{baseUrl}}"], "path": ["api", "employees", "{{employeeId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Loan Master",
+      "item": [
+        {
+          "name": "Get all loans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/loanmaster", "host": ["{{baseUrl}}"], "path": ["api", "loanmaster"] }
+          }
+        },
+        {
+          "name": "Get loan by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/loanmaster/{{loanId}}", "host": ["{{baseUrl}}"], "path": ["api", "loanmaster", "{{loanId}}"] }
+          }
+        },
+        {
+          "name": "Create loan (auto installments)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"createdBy\": \"Postman\",\n  \"installment\": 3,\n  \"interestRate\": 5.0,\n  \"loanAmount\": 12000.0,\n  \"loanNo\": \"LMPOST001\",\n  \"loanType\": \"Personal Loan\",\n  \"principalAmount\": 12000.0,\n  \"status\": \"Active\",\n  \"customer\": { \"id\": 1 }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/loanmaster", "host": ["{{baseUrl}}"], "path": ["api", "loanmaster"] }
+          }
+        },
+        {
+          "name": "Update loan",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"loanNo\": \"LMPOST001\",\n  \"loanType\": \"Personal Loan\",\n  \"loanAmount\": 12000.0,\n  \"principalAmount\": 12000.0,\n  \"interestRate\": 5.0,\n  \"installment\": 3,\n  \"status\": \"Closed\",\n  \"createdBy\": \"Postman\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/loanmaster/{{loanId}}", "host": ["{{baseUrl}}"], "path": ["api", "loanmaster", "{{loanId}}"] }
+          }
+        },
+        {
+          "name": "Delete loan",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/loanmaster/{{loanId}}", "host": ["{{baseUrl}}"], "path": ["api", "loanmaster", "{{loanId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Loan Transactions",
+      "item": [
+        {
+          "name": "Get all transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/loan-transactions", "host": ["{{baseUrl}}"], "path": ["api", "loan-transactions"] }
+          }
+        },
+        {
+          "name": "Get transactions by loan ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/loan-transactions/loan/{{loanId}}", "host": ["{{baseUrl}}"], "path": ["api", "loan-transactions", "loan", "{{loanId}}"] }
+          }
+        },
+        {
+          "name": "Create transaction",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dueAmount\": 1015.0,\n  \"dueDate\": \"2026-12-26\",\n  \"status\": \"Pending\",\n  \"loanId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/loan-transactions", "host": ["{{baseUrl}}"], "path": ["api", "loan-transactions"] }
+          }
+        },
+        {
+          "name": "Update transaction",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dueAmount\": 1015.0,\n  \"dueDate\": \"2026-12-26\",\n  \"status\": \"Paid\",\n  \"loanId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/loan-transactions/1", "host": ["{{baseUrl}}"], "path": ["api", "loan-transactions", "1"] }
+          }
+        },
+        {
+          "name": "Delete transaction",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/loan-transactions/1", "host": ["{{baseUrl}}"], "path": ["api", "loan-transactions", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
