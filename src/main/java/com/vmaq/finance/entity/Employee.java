@@ -26,6 +26,9 @@ public class Employee {
     @Column(name = "company_id")
     private Integer companyId;
 
+    @Column(name = "password")
+    private String password;
+
     public Employee() {
     }
 
@@ -75,5 +78,13 @@ public class Employee {
 
     public void setCompanyId(Integer companyId) {
         this.companyId = companyId;
+    }
+
+    public String getPassword() {
+    return password;
+    }
+
+    public void setPassword(String password) {
+    this.password = password;
     }
 }
