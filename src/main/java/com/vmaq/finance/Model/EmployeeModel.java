@@ -1,4 +1,7 @@
+
 package com.vmaq.finance.Model;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class EmployeeModel {
 
@@ -8,6 +11,9 @@ public class EmployeeModel {
     private String email;
     private String phoneNo;
     private Integer companyId;
+
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String password;
 
     // Company details included in the login response for the Angular UI.
     private CompanyModel company;
@@ -72,6 +78,14 @@ public class EmployeeModel {
 
     public void setCompanyId(Integer companyId) {
         this.companyId = companyId;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public CompanyModel getCompany() {

@@ -1,3 +1,4 @@
+
 package com.vmaq.finance.controller;
 
 import java.util.List;
@@ -33,14 +34,19 @@ public class EmployeeController {
         return ResponseEntity.ok(employeeService.getById(id));
     }
 
-    // POST: Login by email (used by the Angular login page)
+    // POST: Login using email and password
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> body) {
         try {
             String email = body == null ? null : body.get("email");
-            return ResponseEntity.ok(employeeService.login(email));
+            String password = body == null ? null : body.get("password");
+
+            return ResponseEntity.ok(
+                    employeeService.login(email, password));
+
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(e.getMessage());
         }
     }
 
